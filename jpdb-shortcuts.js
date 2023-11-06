@@ -1,0 +1,85 @@
+// ==UserScript==
+// @name        JPDB.io Additional Keyboard Shortcuts
+// @copyright   2023 June McCormick
+// @version     0.8
+// @description Adds additional keyoard shortcuts to JPDB.io that I found to be missing / convenient.
+// @grant       none
+// @author      June McCormick
+// @source      https://jiv.us/project/jpdb-shortcuts/jpdb-shortcuts.user.js
+// @website     https://jiv.us/project/jpdb-shortcuts
+// @include     https://jpdb.io/*
+// ==/UserScript==
+
+var KeyEvent = (typeof KeyEvent === "object") ? KeyEvent : [];
+const KEY_D = KeyEvent.DOM_VK_D || 68;
+const KEY_F = KeyEvent.DOM_VK_F || 70;
+const KEY_J = KeyEvent.DOM_VK_J || 74;
+const KEY_K = KeyEvent.DOM_VK_K || 75;
+const KEY_L = KeyEvent.DOM_VK_L || 76;
+const KEY_S = KeyEvent.DOM_VK_S || 83;
+const KEY_T = KeyEvent.DOM_VK_T || 84;
+const KEY_SLASH = KeyEvent.DOM_VK_SLASH || 191;
+
+function keyboardHandler(ev) {
+	// Local constants
+	const key = ev.which;
+	const alt = ev.altKey;
+	const ctrl = ev.ctrlKey;
+	const shift = ev.shiftKey;
+	const focusedType = document.activeElement ? 
+		document.activeElement.type:
+		null;
+	const inputFocused = (
+		focusedType == 'textarea'
+ 		|| focusedType == 'text'
+ 		|| focusedType == 'search');	
+
+	// Local variables
+	var block = false;
+
+	// Alt-key shortcuts (work regardless of focus)
+	if(alt && !ctrl && !shift) {
+		// Alt-L: Switch to Learn
+		if(key == KEY_L || key == KEY_J /* ま */) {
+			document.location = 'https://jpdb.io/learn';
+			block = true;
+		}
+		// Alt-S: Switch to Search
+		// Alt-/: Switch to Search
+		if(key == KEY_S || key == KEY_SLASH || key == KEY_D /* し */) { 
+			document.location = 'https://jpdb.io';
+			block = true;
+		}
+		// Alt-T: Switch to Stats
+		if(key == KEY_T || key == KEY_F /* は */) {
+			document.location = 'https://jpdb.io/stats';
+			block = true;
+		}
+	}
+	// Shift-key shortcuts (only work if not on text fields)
+	if(shift && !alt && !ctrl && !inputFocused) {
+		// S: Start learning session, if on the learn page already
+		if(key == KEY_S) {
+			if(document.forms[0] && document.forms[0].new_session) {
+				document.forms[0].submit();
+				block = true;
+			}
+		}
+	}
+	// Bare keypress shortcuts (only work outside of text fields)
+	if(!alt && !ctrl && !shift && !inputFocused) {
+		// s: Switch to Search
+		// /: Switch to Search
+		if(key == KEY_S || key == KEY_SLASH || key == KEY_D /* し */) {
+			document.getElementById('q').focus();
+			block = true;
+		}
+	}
+	
+	if(block) {
+		ev.preventDefault();
+		ev.stopPropagation();
+	}
+}
+
+window.addEventListener("keydown", keyboardHandler, false);
