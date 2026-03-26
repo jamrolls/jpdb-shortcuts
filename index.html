@@ -4,9 +4,10 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>JPDB.io Keyboard Shortcuts</title>
+	<title>JPDB.io Shortcuts</title>
 	<link rel="stylesheet" href="css/style.css">
-	<meta name="description" content="A userscript for adding additional keyboard shortcuts to the JPDB.io Japanese language learning website">
+	<link rel="stylesheet" href="css/index.css">
+	<meta name="description" content="A userscript for adding some convenience shortcuts to the JPDB.io Japanese language learning website">
 <!--
 	<meta property="og:title" content="">
 	<meta property="og:type" content="">
@@ -25,7 +26,15 @@
 <body>
 
 	<h1>JPDB-Shortcuts.js</h1>
-	<p>A user script for adding additional keyboard shortcuts to the JPDB.io Japanese language learning website.</p>
+	<p>A user script that adds some convenience features to the JPDB.io Japanese language learning website.</p>
+	<p>Key features include:</p>
+	<ul>
+		<li>An indicator for whether search results are already in your top learning deck.</li>
+		<li>Keyboard shortcuts (<span class="kb-shortcut">s</span>, <span class="kb-shortcut">/</span>) to focus the search box.</li>
+		<li>A keyboard shortcut, <span class="kb-shortcut">Alt-A</span>, to add the top word (only) to your learning deck.</li>
+		<li>A keyboard shortcut to start a new learning session when on the search page.</li>
+		<li>Additional keyboard shortcuts for quick navigation among the site's main sections.</li>
+	</ul>
 	<p>This script is provided as-is and without warranty under the MIT License.</p>
 	<div id="reference">
 		<h2>Reference</h2>
@@ -39,45 +48,52 @@
 							<span class="dem">Conditions</span></th>
 					</tr>
 				</thead>
-				<tbody>
+				<tbody id="search">
+					<tr>
+						<td>/ s し<br>
+							<span class="dem">(forward slash)</span></td>
+						<td>Focus the <em>s</em>earch bar<br>
+							<span class="dem">(On pages with a search bar)</span></td>
+					</tr>
+				</tbody>
+				<tbody id="action">
+					<tr>
+						<td>Alt-A</td>
+						<td><em>A</em>dd top result to current deck (if not already added)</td>
+					</tr>
+					<tr>
+						<td>Shift-S</td>
+						<td><em>S</em>tart a new learning session<br>
+							<span class="dem">(While on the 'Learn' page)</span></td>
+					</tr>
+				</tbody>
+				<tbody id="navigation">
 					<tr>
 						<td>Alt-L<br>
 							Alt-ま</td>
-						<td>Switch to 'Learn'<br>(<ruby>学<rt>まな</rt>ぶ</ruby>)</td>
+						<td>Switch to '<em>L</em>earn'<br>(<ruby>学<rt><em>ま</em>な</rt>ぶ</ruby>)</td>
 					</tr>
 					<tr>
 						<td>Alt-S<br>
 							Alt-/<br>
 							Alt-し</td>
-						<td>Switch to 'Search'<br>(<ruby>調<rt>しら</rt>べる</ruby>)</td>
+						<td>Switch to '<em>S</em>earch'<br>(<ruby>調<rt><em>し</em>ら</rt>べる</ruby>)</td>
 					</tr> 
 					<tr>
 						<td>Alt-T<br>
 							Alt-は</td>
-						<td>Switch to 'Stats'<br>(<ruby>測<rt>はか</rt>る</ruby>)</td>
-					</tr>
-					<tr>
-						<td>Shift-S</td>
-						<td>Start a new learning session<br>
-							<span class="dem">(While on the 'Learn' page)</span></td>
-					</tr>
-					<tr>
-						<td>s<br>
-							/<br>
-							し</td>
-						<td>Focus the search bar<br>
-							<span class="dem">(On pages with a search bar)</span></td>
+						<td>Switch to 'S<em>t</em>ats'<br>(<ruby>測<rt><em>は</em>か</rt>る</ruby>)</td>
 					</tr>
 				</tbody>
 			</table>
 		</div>
 	</div>
 	<h2>Installation</h2>
-	<p><a href="https://jiv.us/project/jpdb-shortcuts/jpdb-shortcuts.js">Review</a> <a href="https://jiv.us/project/jpdb-shortcuts/jpdb-shortcuts.user.js">Install</a></p>
+	<p><a href="https://jiv.us/apps/jpdb-shortcuts/jpdb-shortcuts.js">Review</a> <a href="https://jiv.us/apps/jpdb-shortcuts/jpdb-shortcuts.user.js">Install</a></p>
 	<p>You will need a user script manager such as Greasemonkey or Tampermonkey in order to install this script. User script managers are generally available as browser extensions; at least one such extension will be available in both the Firefox and Chrome extension libraries.</p>
 	<p>User scripts can be dangerous. You should generally only install user scripts that are extremely popular or that are from trusted sources. Although you probably have little reason to trust me, this script is very simple, and if you examine it you can probably tell that the only thing it is doing is examining keypress events changing the active location (i.e. URL) to other parts of the JPDB.io site or focusing / submitting the form (i.e. buttons like 'New Session' or the search input box). A good user script manager will let you preview the script before installing it.</p>
 	<h2>License details</h2>
-	<p>Copyright © 2023 June McCormick</p>
+	<p>Copyright © 2023-2024 June McCormick</p>
 	<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
 	<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
 	<p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>

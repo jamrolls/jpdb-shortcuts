@@ -161,52 +161,6 @@ textarea {
   clear: both;
 }
 
-/* Local additions:
- *
- * These are adjustments to the boilerplate template that I have made for 
- * this specific site.
- */
-
-html body {
-	font-family: sans-serif;
-}
-
-#reference {
-	float: right;
-	margin: 2.5em;
-	margin-top: 0;
-}
-
-#reference ruby {
-	font-size: 125%;
-}
-
-div.table-container {
-/*
-	margin: -1.0em -1.5em;
- */
-}
-
-table {
-  border-collapse: separate;
-  border-spacing: 1.5em 1.0em;
-  border: 1px #888 dashed;
-}
-
-table th, table td {
-	text-align: left;
-	vertical-align: top;
-}
-
-table th {
-	border-bottom: 1pt black solid;
-}
-
-.dem {
-	color: #999;
-	font-size: 75%;
-}
-
 /* ==========================================================================
    EXAMPLE Media Queries for Responsive Design.
    These examples override the primary ('mobile first') styles.

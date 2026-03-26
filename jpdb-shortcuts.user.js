@@ -1,16 +1,16 @@
 // ==UserScript==
 // @name        JPDB.io Additional Keyboard Shortcuts
-// @copyright   2023 June McCormick
-// @version     0.8
-// @description Adds additional keyoard shortcuts to JPDB.io that I found to be missing / convenient.
+// @copyright   2023-2024 June McCormick
+// @version     1.5
+// @description Adds additional keyoard shortcuts and UI to JPDB.io that I found to be missing / convenient.
 // @grant       none
 // @author      June McCormick
-// @source      https://jiv.us/project/jpdb-shortcuts/jpdb-shortcuts.user.js
-// @website     https://jiv.us/project/jpdb-shortcuts
+// @source      https://jiv.us/apps/jpdb-shortcuts/jpdb-shortcuts.user.js
+// @website     https://jiv.us/apps/jpdb-shortcuts
 // @include     https://jpdb.io/*
 // ==/UserScript==
 
-/* Copyright © 2023 June McCormick
+/* Copyright © 2023-2024 June McCormick
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
@@ -21,6 +21,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 */
 
 var KeyEvent = (typeof KeyEvent === "object") ? KeyEvent : [];
+const KEY_A = KeyEvent.DOM_VK_A || 65;
 const KEY_D = KeyEvent.DOM_VK_D || 68;
 const KEY_F = KeyEvent.DOM_VK_F || 70;
 const KEY_J = KeyEvent.DOM_VK_J || 74;
@@ -49,6 +50,14 @@ function keyboardHandler(ev) {
 
 	// Alt-key shortcuts (work regardless of focus)
 	if(alt && !ctrl && !shift) {
+		// Alt-A: Add first word to top list
+		if(key == KEY_A) {
+			let fds = getDropdownSubmit();
+			if(fds.value && fds.value.substr(0,3) == 'Add') {
+				fds.form.submit();
+				block = true;
+			}
+		}
 		// Alt-L: Switch to Learn
 		if(key == KEY_L || key == KEY_J /* ま */) {
 			document.location = 'https://jpdb.io/learn';
@@ -92,4 +101,33 @@ function keyboardHandler(ev) {
 	}
 }
 
+function showListStatus() {
+	let results = document.querySelectorAll('div.result.vocabulary');
+	results.forEach(result => { addListStatus(result); });
+}
+
+function addListStatus(result) {
+	let fds = getDropdownSubmit(result);
+	let td = getTagsDiv(result);
+	if(!fds || !fds.value || !td) return;
+	let added = fds.value.substr(0,3) == 'Rem';
+	if(added) {
+		let div = document.createElement('div');
+		div.setAttribute('class', 'tag');
+		div.textContent = 'In Top List';
+		td.appendChild(div);
+	}
+}
+
+function getDropdownSubmit(result) {
+	let o = result || document;
+	return o.querySelector(
+		'div.dropdown-content > ul > li form.link-like input[type="submit"]');
+}
+
+function getTagsDiv(result) {
+	return result.querySelector('div.tags.xbox');
+}
+
 window.addEventListener("keydown", keyboardHandler, false);
+showListStatus();
